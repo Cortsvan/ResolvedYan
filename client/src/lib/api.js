@@ -1,6 +1,16 @@
 import { supabase } from './supabase';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api';
+const normalizeBaseUrl = (raw) => {
+  let url = (raw || 'http://localhost:3000/api').trim().replace(/\/+$/, '');
+  // Without a protocol, the browser treats the value as a relative path
+  if (!/^https?:\/\//i.test(url)) {
+    url = `${/^(localhost|127\.0\.0\.1)/.test(url) ? 'http' : 'https'}://${url}`;
+  }
+  if (!/\/api$/i.test(url)) url += '/api';
+  return url;
+};
+
+const API_BASE_URL = normalizeBaseUrl(import.meta.env.VITE_API_BASE_URL);
 
 /**
  * Helper to make authenticated requests to our Node.js backend.
@@ -12,7 +22,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000
 export const fetchWithAuth = async (endpoint, options = {}) => {
   // Get current session token from Supabase
   const { data: { session }, error } = await supabase.auth.getSession();
-  
+
   if (error || !session) {
     throw new Error("You must be logged in to perform this action.");
   }
