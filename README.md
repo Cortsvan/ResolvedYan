@@ -89,7 +89,7 @@
 | Service | Purpose |
 |---|---|
 | **Vercel** | Frontend hosting |
-| **Railway** | Backend API hosting |
+| **render** | Backend API hosting |
 
 ---
 
@@ -191,9 +191,9 @@ The React app starts on `http://localhost:5173`.
 2. Add the environment variables (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_API_BASE_URL`, `VITE_WEB3FORMS_ACCESS_KEY`).
 3. Deploy. The `vercel.json` rewrite rule handles SPA routing automatically.
 
-### Backend (Railway)
-1. Create a new Railway project and connect your GitHub repository.
-2. Set the root directory to `/` and Railway will use the root `package.json` to build and start the server.
+### Backend (render)
+1. Create a new render project and connect your GitHub repository.
+2. Set the root directory to `/` and render will use the root `package.json` to build and start the server.
 3. Add the environment variables (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `OPENROUTER_API_KEY`, `CLIENT_ORIGIN`).
 4. Deploy.
 
